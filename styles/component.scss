@@ -1,0 +1,136 @@
+// ============================================================
+// Skip Button Component — BEM + Liquid Glass (pixel-perfect)
+// ============================================================
+@use "variables";
+@use "animations" as *;
+
+// ── Block ───────────────────────────────────────────────────
+.skip-button {
+  // Reset
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  outline: none;
+
+  // Layout — exact Figma dimensions
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-width);   // 50px
+  height: var(--button-height); // 45px
+  overflow: hidden;
+
+  // ── Background — dual-layer gradient (exact Figma) ────────
+  //    Layer 1: rgba(223,223,223,0.70) fills the glass
+  //    Layer 2: rgb(255,255,255) solid white base
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-glass-bg) 0%,
+      var(--color-glass-bg) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--color-glass-bg-solid) 0%,
+      var(--color-glass-bg-solid) 100%
+    );
+
+  // ── Border — exact Figma: 1px solid rgba(255,255,255,0.05)
+  border: var(--border-glass);
+
+  // ── Border radius — exact Figma: 12px ─────────────────────
+  border-radius: var(--radius-button);
+
+  // ── Outer shadows — exact Figma 3-layer stack ─────────────
+  //    Layer 1: 0px 6px 9.2px 0px rgba(184,184,184,0.12)
+  //    Layer 2: 0px 10px 30px 5px rgba(222,222,222,0.60)
+  //    Layer 3: 1px 1px 60px 0px rgba(195,195,195,0.20)
+  box-shadow: var(--shadow-glass);
+
+  // ── Frosted glass blur ────────────────────────────────────
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  // ── Transition ────────────────────────────────────────────
+  @include smooth-transition(transform, box-shadow, background);
+
+  // ── Entrance animation ────────────────────────────────────
+  animation: fadeInScale var(--entrance-duration) var(--entrance-easing) both;
+
+  // ── Hover ─────────────────────────────────────────────────
+  &:hover {
+    transform: scale(1.08);
+    box-shadow:
+      0px 8px 14px 0px rgba(184, 184, 184, 0.18),
+      0px 12px 36px 6px rgba(222, 222, 222, 0.70),
+      1px 1px 60px 0px rgba(195, 195, 195, 0.28);
+  }
+
+  // ── Active / pressed ──────────────────────────────────────
+  &:active {
+    transform: scale(0.95);
+    box-shadow:
+      0px 3px 5px 0px rgba(184, 184, 184, 0.10),
+      0px 5px 15px 2px rgba(222, 222, 222, 0.40),
+      1px 1px 30px 0px rgba(195, 195, 195, 0.15);
+  }
+
+  // ── Focus-visible (a11y) ──────────────────────────────────
+  &:focus-visible {
+    outline: 2px solid rgba(0, 100, 255, 0.5);
+    outline-offset: 3px;
+  }
+
+  // ── Element: glass overlay ────────────────────────────────
+  //    Isolated layer for inset shadows (glass bevel)
+  //    Exact Figma values:
+  //      inset -7px -8px 4px 0px rgba(255,255,255,0.25)  → top-left highlight
+  //      inset  7px  8px 18px 2px rgba(233,233,233,0.62) → bottom-right depth
+  &__glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: var(--shadow-inset-glass);
+  }
+
+  // ── Element: icon ─────────────────────────────────────────
+  //    Exact Figma: 20×20px, centered, black fill
+  &__icon {
+    position: relative;
+    width: var(--icon-size);   // 20px
+    height: var(--icon-size);  // 20px
+    flex-shrink: 0;
+    z-index: 1;
+    color: var(--color-icon-default);
+    @include smooth-transition(transform, opacity);
+  }
+
+  &:hover &__icon {
+    transform: rotate(90deg);
+  }
+
+  &:active &__icon {
+    opacity: 0.7;
+  }
+}
+
+// ── Reduced motion ────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .skip-button {
+    animation: none;
+    transition: none;
+  }
+  .skip-button__icon {
+    transition: none;
+  }
+}

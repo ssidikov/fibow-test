@@ -1,0 +1,49 @@
+// ============================================================
+// Design Tokens — pixel-perfect from Figma node 4:22 (Button)
+// ============================================================
+
+:root {
+  // ── Colors ────────────────────────────────────────────────
+  --color-surface-white: #ffffff;
+  --color-surface-black: #000000;
+  --color-glass-bg: rgba(223, 223, 223, 0.70);
+  --color-glass-bg-solid: rgb(255, 255, 255);
+  --color-glass-border: rgba(255, 255, 255, 0.05);
+  --color-icon-default: var(--color-surface-black);
+
+  // ── Shadows — outer (3-layer, exact Figma values) ─────────
+  --shadow-glass-layer1: 0px 6px 9.2px 0px rgba(184, 184, 184, 0.12);
+  --shadow-glass-layer2: 0px 10px 30px 5px rgba(222, 222, 222, 0.60);
+  --shadow-glass-layer3: 1px 1px 60px 0px rgba(195, 195, 195, 0.20);
+  --shadow-glass:
+    var(--shadow-glass-layer1),
+    var(--shadow-glass-layer2),
+    var(--shadow-glass-layer3);
+
+  // ── Shadows — inset (glass bevel refraction) ──────────────
+  //    Top-left  = white highlight (light source)
+  //    Bottom-right = gray depth (reflected shadow)
+  --shadow-inset-highlight: inset -7px -8px 4px 0px rgba(255, 255, 255, 0.25);
+  --shadow-inset-depth:     inset  7px  8px 18px 2px rgba(233, 233, 233, 0.62);
+  --shadow-inset-glass:
+    var(--shadow-inset-highlight),
+    var(--shadow-inset-depth);
+
+  // ── Radii (exact Figma values) ────────────────────────────
+  --radius-button: 12px;
+  --radius-container: 16px;
+
+  // ── Sizing (exact Figma values) ───────────────────────────
+  --button-width: 50px;
+  --button-height: 45px;
+  --icon-size: 20px;
+
+  // ── Border (exact Figma: 1px solid, 5% white) ─────────────
+  --border-glass: 1px solid var(--color-glass-border);
+
+  // ── Timing ────────────────────────────────────────────────
+  --transition-speed: 200ms;
+  --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --entrance-duration: 400ms;
+  --entrance-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
