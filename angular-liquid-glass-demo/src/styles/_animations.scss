@@ -21,9 +21,10 @@
     box-shadow: var(--shadow-glass);
   }
   50% {
-    box-shadow: 0px 6px 12px 0px rgba(184, 184, 184, 0.18),
-                0px 10px 34px 5px rgba(222, 222, 222, 0.7),
-                1px 1px 60px 0px rgba(195, 195, 195, 0.25);
+    box-shadow:
+      0px 6px 12px 0px rgba(184, 184, 184, 0.18),
+      0px 10px 34px 5px rgba(222, 222, 222, 0.7),
+      1px 1px 60px 0px rgba(195, 195, 195, 0.25);
   }
 }
 

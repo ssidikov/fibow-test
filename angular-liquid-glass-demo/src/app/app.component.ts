@@ -7,6 +7,6 @@ import { LiquidGlassCloseButtonComponent } from './components/liquid-glass-close
   standalone: true,
   imports: [LiquidGlassCloseButtonComponent],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {}

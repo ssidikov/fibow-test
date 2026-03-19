@@ -1,8 +1,8 @@
 // ============================================================
 // Skip Button Component — Pixel-perfect from Figma CSS export
 // ============================================================
-@use '../../../styles/variables';
-@use '../../../styles/animations' as *;
+@use "../../../styles/variables";
+@use "../../../styles/animations" as *;
 
 // ── Block ───────────────────────────────────────────────────
 .skip-button {
@@ -34,13 +34,18 @@
 
   // Background: gradient overlay + solid white base
   background:
-    linear-gradient(0deg, rgba(223, 223, 223, 0.7) 0%, rgba(223, 223, 223, 0.7) 100%), #fff;
+    linear-gradient(
+      0deg,
+      rgba(223, 223, 223, 0.7) 0%,
+      rgba(223, 223, 223, 0.7) 100%
+    ),
+    #fff;
 
   // ── Gradient border — brighter at top-left & bottom-right ─
   //    Figma: Linear Gradient border with varying white opacity
   //    Can't use border-image with border-radius → mask technique
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;

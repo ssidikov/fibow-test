@@ -1,11 +1,17 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 
 @Component({
   selector: 'fibow-liquid-glass-close-button',
   standalone: true,
   templateUrl: './liquid-glass-close-button.component.html',
   styleUrls: ['./liquid-glass-close-button.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LiquidGlassCloseButtonComponent {
   @Input() ariaLabel = 'Fermer';
