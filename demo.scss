@@ -6,10 +6,10 @@
 // ============================================================
 
 // ── Import design system ───────────────────────────────────
-@use "styles/variables";      // Design tokens
-@use "styles/animations";     // Keyframes & mixins
-@use "styles/component";      // Skip button (liquid glass)
-@use "styles/mock-showcase";  // Phone UI mockup
+@use 'styles/variables'; // Design tokens
+@use 'styles/animations'; // Keyframes & mixins
+@use 'styles/component'; // Skip button (liquid glass)
+@use 'styles/mock-showcase'; // Phone UI mockup
 
 // ── Reset ──────────────────────────────────────────────────
 *,
