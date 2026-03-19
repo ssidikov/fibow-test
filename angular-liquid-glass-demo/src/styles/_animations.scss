@@ -1,0 +1,43 @@
+// ============================================================
+// Animations & Transitions — Skip Button micro-interactions
+// ============================================================
+
+// ── Entrance animation ──────────────────────────────────────
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ── Subtle pulse for idle attention ─────────────────────────
+@keyframes subtlePulse {
+  0%,
+  100% {
+    box-shadow: var(--shadow-glass);
+  }
+  50% {
+    box-shadow: 0px 6px 12px 0px rgba(184, 184, 184, 0.18),
+                0px 10px 34px 5px rgba(222, 222, 222, 0.7),
+                1px 1px 60px 0px rgba(195, 195, 195, 0.25);
+  }
+}
+
+// ── Transition mixin ────────────────────────────────────────
+@mixin smooth-transition($properties...) {
+  $transitions: ();
+
+  @each $prop in $properties {
+    $transitions: append(
+      $transitions,
+      $prop var(--transition-speed) var(--transition-easing),
+      comma
+    );
+  }
+
+  transition: $transitions;
+}
