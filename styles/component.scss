@@ -1,8 +1,8 @@
 // ============================================================
-// Skip Button Component — BEM + Liquid Glass (pixel-perfect)
+// Skip Button Component — Pixel-perfect from Figma CSS export
 // ============================================================
-@use "variables";
-@use "animations" as *;
+@use 'variables';
+@use 'animations' as *;
 
 // ── Block ───────────────────────────────────────────────────
 .skip-button {
@@ -17,41 +17,60 @@
   color: inherit;
   outline: none;
 
-  // Layout — exact Figma dimensions
+  // ── Layout (exact Figma) ──────────────────────────────────
   position: relative;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  width: 50px;
+  height: 45px;
   justify-content: center;
-  width: var(--button-width);   // 50px
-  height: var(--button-height); // 45px
-  overflow: hidden;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 
-  // ── Background — dual-layer gradient (exact Figma) ────────
-  //    Layer 1: rgba(223,223,223,0.70) fills the glass
-  //    Layer 2: rgb(255,255,255) solid white base
+  // ── Style (exact Figma) ───────────────────────────────────
+  border-radius: 12px;
+  // border: 1px solid rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+
+  // Background: gradient overlay + solid white base
   background:
-    linear-gradient(
-      90deg,
-      var(--color-glass-bg) 0%,
-      var(--color-glass-bg) 100%
-    ),
-    linear-gradient(
-      90deg,
-      var(--color-glass-bg-solid) 0%,
-      var(--color-glass-bg-solid) 100%
+    linear-gradient(0deg, rgba(223, 223, 223, 0.7) 0%, rgba(223, 223, 223, 0.7) 100%), #fff;
+
+  // ── Gradient border — brighter at top-left & bottom-right ─
+  //    Figma: Linear Gradient border with varying white opacity
+  //    Can't use border-image with border-radius → mask technique
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px; // matches border width
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.1) 40%,
+      rgba(255, 255, 255, 0.1) 60%,
+      rgba(255, 255, 255, 0.9) 100%
     );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
-  // ── Border — exact Figma: 1px solid rgba(255,255,255,0.05)
-  border: var(--border-glass);
-
-  // ── Border radius — exact Figma: 12px ─────────────────────
-  border-radius: var(--radius-button);
-
-  // ── Outer shadows — exact Figma 3-layer stack ─────────────
-  //    Layer 1: 0px 6px 9.2px 0px rgba(184,184,184,0.12)
-  //    Layer 2: 0px 10px 30px 5px rgba(222,222,222,0.60)
-  //    Layer 3: 1px 1px 60px 0px rgba(195,195,195,0.20)
-  box-shadow: var(--shadow-glass);
+  // All 5 shadow layers in one declaration (exact Figma export)
+  // 3 outer drop shadows + 2 inset glass shadows
+  box-shadow:
+    0 6px 9.2px 0 rgba(184, 184, 184, 0.12),
+    -7px -8px 4px 0 rgba(255, 255, 255, 0.25) inset,
+    0 10px 30px 5px rgba(222, 222, 222, 0.6),
+    7px 8px 18px 2px rgba(233, 233, 233, 0.62) inset,
+    1px 1px 60px 0 rgba(195, 195, 195, 0.2);
 
   // ── Frosted glass blur ────────────────────────────────────
   backdrop-filter: blur(20px);
@@ -67,18 +86,22 @@
   &:hover {
     transform: scale(1.08);
     box-shadow:
-      0px 8px 14px 0px rgba(184, 184, 184, 0.18),
-      0px 12px 36px 6px rgba(222, 222, 222, 0.70),
-      1px 1px 60px 0px rgba(195, 195, 195, 0.28);
+      0 8px 14px 0 rgba(184, 184, 184, 0.18),
+      -7px -8px 4px 0 rgba(255, 255, 255, 0.3) inset,
+      0 12px 36px 6px rgba(222, 222, 222, 0.7),
+      7px 8px 18px 2px rgba(233, 233, 233, 0.68) inset,
+      1px 1px 60px 0 rgba(195, 195, 195, 0.28);
   }
 
   // ── Active / pressed ──────────────────────────────────────
   &:active {
     transform: scale(0.95);
     box-shadow:
-      0px 3px 5px 0px rgba(184, 184, 184, 0.10),
-      0px 5px 15px 2px rgba(222, 222, 222, 0.40),
-      1px 1px 30px 0px rgba(195, 195, 195, 0.15);
+      0 3px 5px 0 rgba(184, 184, 184, 0.1),
+      -7px -8px 4px 0 rgba(255, 255, 255, 0.2) inset,
+      0 5px 15px 2px rgba(222, 222, 222, 0.4),
+      7px 8px 18px 2px rgba(233, 233, 233, 0.5) inset,
+      1px 1px 30px 0 rgba(195, 195, 195, 0.15);
   }
 
   // ── Focus-visible (a11y) ──────────────────────────────────
@@ -87,31 +110,13 @@
     outline-offset: 3px;
   }
 
-  // ── Element: glass overlay ────────────────────────────────
-  //    Isolated layer for inset shadows (glass bevel)
-  //    Exact Figma values:
-  //      inset -7px -8px 4px 0px rgba(255,255,255,0.25)  → top-left highlight
-  //      inset  7px  8px 18px 2px rgba(233,233,233,0.62) → bottom-right depth
-  &__glass-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow: var(--shadow-inset-glass);
-  }
-
   // ── Element: icon ─────────────────────────────────────────
-  //    Exact Figma: 20×20px, centered, black fill
+  //    Exact Figma: 20×20px, surface/black fill
   &__icon {
-    position: relative;
-    width: var(--icon-size);   // 20px
-    height: var(--icon-size);  // 20px
+    width: 11px;
+    height: 11px;
     flex-shrink: 0;
-    z-index: 1;
-    color: var(--color-icon-default);
+    color: var(--color-surface-black);
     @include smooth-transition(transform, opacity);
   }
 

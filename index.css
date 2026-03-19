@@ -1,28 +1,6 @@
 :root {
   --color-surface-white: #ffffff;
   --color-surface-black: #000000;
-  --color-glass-bg: rgba(223, 223, 223, 0.70);
-  --color-glass-bg-solid: rgb(255, 255, 255);
-  --color-glass-border: rgba(255, 255, 255, 0.05);
-  --color-icon-default: var(--color-surface-black);
-  --shadow-glass-layer1: 0px 6px 9.2px 0px rgba(184, 184, 184, 0.12);
-  --shadow-glass-layer2: 0px 10px 30px 5px rgba(222, 222, 222, 0.60);
-  --shadow-glass-layer3: 1px 1px 60px 0px rgba(195, 195, 195, 0.20);
-  --shadow-glass:
-    var(--shadow-glass-layer1),
-    var(--shadow-glass-layer2),
-    var(--shadow-glass-layer3);
-  --shadow-inset-highlight: inset -7px -8px 4px 0px rgba(255, 255, 255, 0.25);
-  --shadow-inset-depth: inset 7px 8px 18px 2px rgba(233, 233, 233, 0.62);
-  --shadow-inset-glass:
-    var(--shadow-inset-highlight),
-    var(--shadow-inset-depth);
-  --radius-button: 12px;
-  --radius-container: 16px;
-  --button-width: 50px;
-  --button-height: 45px;
-  --icon-size: 20px;
-  --border-glass: 1px solid var(--color-glass-border);
   --transition-speed: 200ms;
   --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
   --entrance-duration: 400ms;
@@ -58,50 +36,52 @@
   color: inherit;
   outline: none;
   position: relative;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  width: 50px;
+  height: 45px;
   justify-content: center;
-  width: var(--button-width);
-  height: var(--button-height);
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--color-glass-bg) 0%, var(--color-glass-bg) 100%), linear-gradient(90deg, var(--color-glass-bg-solid) 0%, var(--color-glass-bg-solid) 100%);
-  border: var(--border-glass);
-  border-radius: var(--radius-button);
-  box-shadow: var(--shadow-glass);
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: linear-gradient(0deg, rgba(223, 223, 223, 0.7) 0%, rgba(223, 223, 223, 0.7) 100%), #fff;
+  box-shadow: 0 6px 9.2px 0 rgba(184, 184, 184, 0.12), -7px -8px 4px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 30px 5px rgba(222, 222, 222, 0.6), 7px 8px 18px 2px rgba(233, 233, 233, 0.62) inset, 1px 1px 60px 0 rgba(195, 195, 195, 0.2);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: transform var(--transition-speed) var(--transition-easing), box-shadow var(--transition-speed) var(--transition-easing), background var(--transition-speed) var(--transition-easing);
   animation: fadeInScale var(--entrance-duration) var(--entrance-easing) both;
 }
+.skip-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.9) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
 .skip-button:hover {
   transform: scale(1.08);
-  box-shadow: 0px 8px 14px 0px rgba(184, 184, 184, 0.18), 0px 12px 36px 6px rgba(222, 222, 222, 0.7), 1px 1px 60px 0px rgba(195, 195, 195, 0.28);
+  box-shadow: 0 8px 14px 0 rgba(184, 184, 184, 0.18), -7px -8px 4px 0 rgba(255, 255, 255, 0.3) inset, 0 12px 36px 6px rgba(222, 222, 222, 0.7), 7px 8px 18px 2px rgba(233, 233, 233, 0.68) inset, 1px 1px 60px 0 rgba(195, 195, 195, 0.28);
 }
 .skip-button:active {
   transform: scale(0.95);
-  box-shadow: 0px 3px 5px 0px rgba(184, 184, 184, 0.1), 0px 5px 15px 2px rgba(222, 222, 222, 0.4), 1px 1px 30px 0px rgba(195, 195, 195, 0.15);
+  box-shadow: 0 3px 5px 0 rgba(184, 184, 184, 0.1), -7px -8px 4px 0 rgba(255, 255, 255, 0.2) inset, 0 5px 15px 2px rgba(222, 222, 222, 0.4), 7px 8px 18px 2px rgba(233, 233, 233, 0.5) inset, 1px 1px 30px 0 rgba(195, 195, 195, 0.15);
 }
 .skip-button:focus-visible {
   outline: 2px solid rgba(0, 100, 255, 0.5);
   outline-offset: 3px;
 }
-.skip-button__glass-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: var(--shadow-inset-glass);
-}
 .skip-button__icon {
-  position: relative;
-  width: var(--icon-size);
-  height: var(--icon-size);
+  width: 11px;
+  height: 11px;
   flex-shrink: 0;
-  z-index: 1;
-  color: var(--color-icon-default);
+  color: var(--color-surface-black);
   transition: transform var(--transition-speed) var(--transition-easing), opacity var(--transition-speed) var(--transition-easing);
 }
 .skip-button:hover .skip-button__icon {
@@ -120,6 +100,8 @@
     transition: none;
   }
 }
+
+/* ── Demo page layout ─────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -136,5 +118,3 @@ body {
   background-color: var(--color-surface-white);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-
-/*# sourceMappingURL=index.css.map */
