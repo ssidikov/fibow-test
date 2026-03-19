@@ -1,0 +1,21 @@
+// ============================================================
+// Demo Entry — Mock Showcase with Liquid Glass Skip Button
+// ============================================================
+// This file demonstrates how to use the skip-button component
+// in a realistic phone UI context.
+// ============================================================
+
+// ── Import design system ───────────────────────────────────
+@use "styles/variables";      // Design tokens
+@use "styles/animations";     // Keyframes & mixins
+@use "styles/component";      // Skip button (liquid glass)
+@use "styles/mock-showcase";  // Phone UI mockup
+
+// ── Reset ──────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
