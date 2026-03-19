@@ -1,9 +1,9 @@
 // ============================================================
-// Main Entry — Liquid Glass Skip Button
+// Main Entry — Liquid Glass Skip Button Demo
 // ============================================================
-@use "styles/variables";
-@use "styles/animations";
-@use "styles/component";
+@use 'styles/variables';
+@use 'styles/animations';
+@use 'styles/mock-showcase';
 
 // ── Demo page reset ─────────────────────────────────────────
 *,
@@ -19,6 +19,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-surface-white);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    #ddddf0 0%,
+    #e8e8f2 40%,
+    #d8d9ec 100%
+  );
+  font-family: 'DM Sans', system-ui, sans-serif;
 }

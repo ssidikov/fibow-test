@@ -1,17 +1,7 @@
 // ============================================================
-// Mock Showcase — Phone UI for demonstrating skip button usage
+// Mock Showcase — Phone UI for demonstrating close button usage
 // ============================================================
 @use 'animations' as *;
-
-// ── Page Background ────────────────────────────────────────
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(ellipse at 30% 20%, #ddddf0 0%, #e8e8f2 40%, #d8d9ec 100%);
-  font-family: 'DM Sans', system-ui, sans-serif;
-}
 
 // ── Phone Shell ────────────────────────────────────────────
 .phone {
